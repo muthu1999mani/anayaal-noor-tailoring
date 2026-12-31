@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anaya Al Noor Tailoring — Elegance Tailored Just for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ice: #E5F0F7;
+      --navy: #2E428B;
+      --steel: #779AB9;
+      --slate: #2F343F;
+      --grey: #939CAF;
+      --light-text: #EDEDED;
+      --link-ice: #CFDEE7;
+      --font: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--grey);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: min(1200px, 92vw); margin: 0 auto; padding: 0 15px; }
+    .dot { color: var(--steel); }
+
+    /* Buttons (34px pill, 2px border) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 34px;
+      border: 2px solid transparent;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 28px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--steel); }
+    .btn-steel { background: var(--steel); color: var(--white); }
+    .btn-steel:hover { background: var(--slate); }
+    .btn-outline-steel { background: transparent; border-color: var(--steel); color: var(--steel); }
+    .btn-outline-steel:hover { background: var(--steel); color: var(--white); }
+
+    /* Kicker & Scissors Divider */
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--grey);
+      line-height: 2;
+      display: block;
+    }
+    .kicker-light { color: var(--ice); opacity: 0.85; }
+    .section-title {
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+    .section-title.light { color: var(--ice); }
+    .scissors-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 24px;
+    }
+    .scissors-divider.center { justify-content: center; }
+    .scissors-divider::before,
+    .scissors-divider::after {
+      content: "";
+      height: 1px;
+      width: 54px;
+      background: var(--steel);
+      opacity: 0.55;
+    }
+
+    /* Top Utility Bar & Main Navbar */
+    .top-bar {
+      background: var(--ice);
+      padding: 10px 0;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .main-header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(47, 52, 63, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 15px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--slate);
+    }
+    .brand strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .brand small { display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 26px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: rgba(47, 52, 63, 0.65);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-menu a:hover { color: var(--navy); }
+    .social-pills { display: flex; gap: 8px; }
+    .social-pills a {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 760px;
+      background: linear-gradient(90deg, rgba(28, 34, 45, 0.55), rgba(28, 34, 45, 0.25)), url('assets/hero-atelier.jpg') center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 64px 0;
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 18px);
+    }
+    .hero-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 52px 48px;
+      max-width: 570px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.25);
+    }
+    .hero-card h1 {
+      font-size: clamp(38px, 4.5vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--slate);
+    }
+    .hero-card p {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--grey);
+      margin-bottom: 30px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* 01 About Us */
+    .about-sec { background: var(--ice); padding: 100px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .photo-collage { position: relative; min-height: 460px; }
+    .collage-back {
+      width: 78%;
+      height: 390px;
+      margin-left: auto;
+      background: url('assets/bespoke-couture.jpg') center/cover no-repeat;
+      border: 6px solid var(--navy);
+      overflow: hidden;
+    }
+    .collage-front {
+      width: 62%;
+      height: 270px;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      background: url('assets/tailor-measuring.jpg') center/cover no-repeat;
+      border: 8px solid var(--white);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .check-row span::before { content: "✓ "; color: var(--navy); }
+
+    /* 02 Our Services + Stats */
+    .services-sec { background: var(--white); padding: 100px 0; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+    .svc-card { background: var(--white); }
+    .svc-photo {
+      height: 240px;
+      overflow: hidden;
+    }
+    .svc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .svc-card:hover .svc-photo img { transform: scale(1.05); }
+    .svc-caption {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 22px 18px;
+    }
+    .svc-caption h3 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    .svc-caption small { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 20px;
+    }
+    .stat-item { display: flex; align-items: center; gap: 16px; }
+    .icon-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--ice);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .stat-item strong { display: block; font-size: 28px; color: var(--slate); line-height: 1.1; }
+    .stat-item span { font-size: 14px; color: var(--grey); }
+
+    /* 03 Our Process (Navy) */
+    .process-sec { background: var(--navy); color: var(--light-text); padding: 96px 0; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .process-box {
+      border: 1px solid rgba(229, 240, 247, 0.28);
+      border-radius: 12px;
+      padding: 40px;
+    }
+    .step-row + .step-row { margin-top: 28px; }
+    .step-row h4 { font-size: 21px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+
+    /* Video / Atelier Strip */
+    .video-banner {
+      height: 480px;
+      background: linear-gradient(rgba(24,30,41,0.35), rgba(24,30,41,0.35)), url('assets/sewing-craft.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .play-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--steel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: none;
+    }
+    .play-btn:hover { transform: scale(1.08); }
+
+    /* 03 Benefits & 09 Customization Split */
+    .split-50 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 620px;
+    }
+    .split-left { padding: 80px 64px; background: var(--white); display: flex; flex-direction: column; justify-content: center; }
+    .split-right {
+      overflow: hidden;
+      position: relative;
+    }
+    .split-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .benefit-row { display: flex; gap: 18px; align-items: flex-start; margin-top: 24px; }
+    .benefit-row h4 { font-size: 21px; color: var(--slate); margin-bottom: 4px; }
+
+    /* Mid-page Navy CTA Bar */
+    .cta-strip {
+      background: var(--navy);
+      color: var(--white);
+      padding: 38px 0;
+    }
+    .cta-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* 04 Categories */
+    .categories-sec { background: var(--ice); padding: 96px 0; }
+    .cat-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .cat-tall {
+      background: linear-gradient(to top, rgba(27,40,89,0.85), rgba(27,40,89,0.12)), url('assets/bespoke-couture.jpg') center/cover no-repeat;
+      border-radius: 12px;
+      min-height: 460px;
+      color: var(--white);
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+    }
+    .cat-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .cat-card {
+      border: 1px solid rgba(47, 52, 63, 0.14);
+      border-radius: 12px;
+      padding: 26px;
+      background: var(--ice);
+    }
+    .cat-card h4 { font-size: 22px; color: var(--slate); margin-bottom: 8px; }
+    .cat-bar { width: 38px; height: 2px; background: var(--steel); margin-bottom: 10px; }
+    .cat-card em { display: block; font-size: 14px; margin-bottom: 14px; }
+    .cat-card ul { list-style: none; font-size: 14px; color: var(--slate); }
+    .cat-card li + li { margin-top: 6px; }
+
+    /* 05 Fabrics Overlap */
+    .fabrics-sec { background: var(--white); padding: 100px 0; }
+    .fabric-trio {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1fr;
+      align-items: center;
+      margin-top: 44px;
+    }
+    .fabric-side {
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .fabric-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fabric-center {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 46px 34px;
+      text-align: center;
+      margin: 0 -28px;
+      z-index: 2;
+      box-shadow: 0 24px 50px rgba(46, 66, 139, 0.28);
+    }
+    .fabric-center h3 { font-size: 26px; margin-bottom: 20px; }
+    .fabric-center ul { list-style: none; line-height: 2.1; color: var(--light-text); }
+
+    /* 10 Online Store */
+    .store-sec { background: var(--navy); color: var(--white); padding: 100px 0; }
+    .store-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 26px 0 42px;
+      flex-wrap: wrap;
+    }
+    .store-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--link-ice);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      cursor: pointer;
+    }
+    .store-tab.active { color: var(--white); border-bottom-color: var(--white); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 22px;
+      color: var(--slate);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-img {
+      height: 210px;
+      background: #f5f8fb;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(15, 19, 28, 0.88);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .video-modal.open { display: flex; }
+    .video-modal-box {
+      width: min(860px, 94vw);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141821;
+      border: 2px solid var(--steel);
+      position: relative;
+    }
+    .video-modal-stage {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns2 7s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns2 {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.09) translate(-1%, -1%); }
+    }
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--slate);
+      color: var(--white);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .product-card h4 { font-size: 20px; margin-bottom: 6px; }
+    .product-card p { font-size: 14px; color: var(--grey); margin-bottom: 14px; }
+    .price { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: block; }
+
+    /* Accordion */
+    .acc-item { border-bottom: 1px solid rgba(47, 52, 63, 0.14); }
+    .acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+    }
+    .acc-body { display: none; padding-bottom: 16px; font-size: 15px; color: var(--grey); }
+    .acc-item.open .acc-body { display: block; }
+
+    /* 11 Testimonials */
+    .testi-sec { background: var(--ice); padding: 96px 0; text-align: center; }
+    .testi-quote {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-style: italic;
+      max-width: 760px;
+      margin: 20px auto;
+      color: var(--grey);
+    }
+
+    /* Footer */
+    footer { background: var(--slate); color: var(--light-text); padding: 72px 0 36px; }
+    .foot-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 44px;
+    }
+    .foot-cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 42px;
+    }
+    .foot-cols h5 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; color: var(--white); }
+    .foot-cols ul { list-style: none; }
+    .foot-cols li + li { margin-top: 8px; }
+    .foot-cols a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; }
+    .foot-input {
+      width: 100%;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      padding: 12px 18px;
+      color: #fff;
+      margin: 12px 0;
+      font-family: var(--font);
+    }
+
+    /* Mobile Menu */
+    .mob-btn {
+      display: none;
+      background: var(--ice);
+      color: var(--navy);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .mob-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid rgba(47, 52, 63, 0.08);
+      padding: 16px 24px 24px;
+      gap: 12px;
+    }
+    .mob-nav.open { display: flex; }
+    .mob-nav a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 600;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(47, 52, 63, 0.06);
+    }
+
+    @media (max-width: 960px) {
+      .about-grid, .cards-3, .stats-row, .process-grid, .split-50, .cat-layout, .fabric-trio, .product-grid, .foot-top, .foot-cols { grid-template-columns: 1fr; }
+      .fabric-center { margin: 16px 0; }
+      .nav-menu, .social-pills { display: none; }
+      .mob-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .split-left { padding: 48px 24px; }
+      .split-right { min-height: 320px; }
+    }
+    @media (max-width: 600px) {
+      .top-bar-inner { justify-content: center; text-align: center; font-size: 10px; }
+      .hero { min-height: auto; padding: 44px 0; }
+      .hero-card { padding: 32px 22px; }
+      .hero-btns .btn { width: 100%; }
+      .about-sec, .services-sec, .process-sec, .categories-sec, .fabrics-sec, .store-sec, .testi-sec { padding: 64px 0; }
+      .photo-collage { min-height: 340px; }
+      .collage-back { width: 86%; height: 260px; }
+      .collage-front { width: 74%; height: 190px; border-width: 5px; }
+      .check-row, .cat-2x2 { grid-template-columns: 1fr; }
+      .video-banner { height: 280px; }
+      .fabric-side { height: 220px; }
+      .cat-tall { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>OPEN 10 AM – 8 PM</span>
+      <span>AL WASL &amp; DIFC, DUBAI, UAE</span>
+      <span>CONCIERGE@ANAYAALNOOR.AE</span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-header">
+    <div class="container nav-inner">
+      <a href="javascript:void(0)" data-scroll-top class="brand">
+        <svg width="38" height="38" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="56" height="56" rx="14" stroke="#2E428B" stroke-width="1.6"/>
+          <path d="M18 44 L26 17 L34 44" stroke="#2F343F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.5 35.5 H31.5" stroke="#779AB9" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M31 44 V17 L43 44 V17" stroke="#2F343F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <strong>Anaya Al Noor</strong>
+          <small>ELEGANCE AND INDIVIDUALITY</small>
+        </div>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#store">Online Store</a></li>
+        <li><a href="#contact">Contacts</a></li>
+      </ul>
+      <div class="social-pills">
+        <a href="javascript:void(0)">YT</a><a href="javascript:void(0)">X</a><a href="javascript:void(0)">FB</a><a href="javascript:void(0)">IG</a>
+      </div>
+      <button type="button" class="mob-btn" id="mobBtn2" aria-label="Open menu">☰</button>
+    </div>
+    <div class="mob-nav" id="mobNav2">
+      <a href="#about">About Us</a>
+      <a href="#services">Our Services</a>
+      <a href="#categories">Categories</a>
+      <a href="#store">Online Store</a>
+      <a href="#contact">Contacts</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <div class="hero-card">
+        <h1>Elegance Tailored Just for You<span class="dot">.</span></h1>
+        <div class="scissors-divider"><span>✂</span></div>
+        <p>Discover the epitome of <em>elegance</em> and <em>individuality</em> at Anaya Al Noor Tailoring, where bespoke craftsmanship meets precision fit.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-navy">Call Us</a>
+          <a href="#categories" class="btn btn-outline-steel">Categories</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 About Us -->
+  <section id="about" class="about-sec">
+    <div class="container about-grid">
+      <div class="photo-collage">
+        <div class="collage-back" aria-label="Anaya Al Noor Fitting Room"></div>
+        <div class="collage-front" aria-label="Master Tailor Measuring Bespoke Jacket"></div>
+      </div>
+      <div>
+        <span class="kicker">01 &nbsp; ABOUT US</span>
+        <h2 class="section-title">Your Fit, Your Style, Our Expertise<span class="dot">.</span></h2>
+        <div class="scissors-divider"><span>✂</span></div>
+        <p>Whether you seek a bespoke suit, evening gown, abaya tailoring, or precision alterations, Anaya Al Noor Tailoring delivers studio and home-visit craftsmanship across Dubai and Abu Dhabi.</p>
+        <div class="check-row">
+          <span>Unparalleled customer service</span>
+          <span>Exceptional craftsmanship.</span>
+        </div>
+        <p style="margin-bottom:24px;">Female and male master tailors available for private residence pinning, garment recreation, and 24-hour express completion.</p>
+        <a href="#services" class="btn btn-navy">More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Our Services + Stats -->
+  <section id="services" class="services-sec">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="kicker">02 &nbsp; OUR SERVICES</span>
+        <h2 class="section-title">Tailored Perfection for Every Occasion<span class="dot">.</span></h2>
+        <div class="scissors-divider center"><span>✂</span></div>
+      </div>
+
+      <div class="cards-3">
+        <article class="svc-card">
+          <div class="svc-photo"><img src="assets/bespoke-couture.jpg" alt="Bespoke Suiting and Couture" /></div>
+          <div class="svc-caption">
+            <h3>Custom Clothing</h3>
+            <small>SUITS, GOWNS &amp; ABAYAS</small>
+          </div>
+        </article>
+        <article class="svc-card">
+          <div class="svc-photo"><img src="assets/tailor-measuring.jpg" alt="Precision Resizing and Alterations" /></div>
+          <div class="svc-caption">
+            <h3>Alterations</h3>
+            <small>FORMAL &amp; CASUAL WEAR, DENIM</small>
+          </div>
+        </article>
+        <article class="svc-card">
+          <div class="svc-photo"><img src="assets/sewing-craft.jpg" alt="Invisible Reweaving and Repairs" /></div>
+          <div class="svc-caption">
+            <h3>Reweaving &amp; Repairs</h3>
+            <small>MOTH HOLES, ZIPS &amp; RESTYLING</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item"><div class="icon-circle">★</div><div><strong>150 +</strong><span>Clients</span></div></div>
+        <div class="stat-item"><div class="icon-circle">✂</div><div><strong>500 +</strong><span>Alterations made</span></div></div>
+        <div class="stat-item"><div class="icon-circle">◈</div><div><strong>10</strong><span>Skillful tailors</span></div></div>
+        <div class="stat-item"><div class="icon-circle">❖</div><div><strong>150 +</strong><span>Pieces on sale</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Our Process -->
+  <section class="process-sec">
+    <div class="container process-grid">
+      <div class="process-box">
+        <span class="kicker kicker-light">03 &nbsp; OUR PROCESS</span>
+        <h2 class="section-title light">Bespoke Tailoring<span class="dot">.</span></h2>
+        <div class="scissors-divider"><span>✂</span></div>
+        <p style="margin-bottom:20px;">From doorstep pinning to final steam-pressing, every stage is guided by master cutters.</p>
+        <a href="#contact" style="color:var(--white);font-weight:700;font-style:italic;">Book Your Appointment Now!</a>
+      </div>
+      <div>
+        <div class="step-row">
+          <h4>Step 1: Personalized Consultation</h4>
+          <p>Meet in our Dubai atelier or book a home visit to discuss silhouette, cloth, and occasion.</p>
+        </div>
+        <div class="step-row">
+          <h4>Step 2: Precise Measurement and Fitting</h4>
+          <p>Individual measurements and basted fittings ensure balanced shoulders, waist, and drape.</p>
+        </div>
+        <div class="step-row">
+          <h4>Step 3: Final Touches and Delivery</h4>
+          <p>Hand-finished buttonholes, custom monogramming, and doorstep delivery within 3–4 days (24h express available).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Bleed Video Banner -->
+  <div class="video-banner">
+    <button type="button" class="play-btn" id="openVideoBtn" title="Watch Atelier Craft">▶</button>
+  </div>
+
+  <!-- 03 Benefits -->
+  <section class="split-50">
+    <div class="split-left">
+      <span class="kicker">03 &nbsp; BENEFITS</span>
+      <h2 class="section-title">Where Quality Meets Craftsmanship<span class="dot">.</span></h2>
+      <div class="scissors-divider"><span>✂</span></div>
+      <div class="benefit-row">
+        <div class="icon-circle">✂</div>
+        <div><h4>Bespoke Tailoring</h4><p>Cut from individual patterns for men’s, ladies’, and modest couture.</p></div>
+      </div>
+      <div class="benefit-row">
+        <div class="icon-circle">✦</div>
+        <div><h4>Exclusive Designs</h4><p>Garment recreation, custom embroidery, and bridal corsetry.</p></div>
+      </div>
+      <div class="benefit-row">
+        <div class="icon-circle">◈</div>
+        <div><h4>Comprehensive Service</h4><p>Complimentary pickup &amp; delivery on orders AED 500+ across Dubai.</p></div>
+      </div>
+    </div>
+    <div class="split-right"><img src="assets/dress-form.jpg" alt="Atelier dress form pinning and pattern architecture" /></div>
+  </section>
+
+  <!-- Mid-Page CTA Strip -->
+  <div class="cta-strip">
+    <div class="container cta-strip-inner">
+      <h2 style="font-size:32px;font-weight:600;">Transform Your Wardrobe<span class="dot">.</span></h2>
+      <p style="color:var(--light-text);max-width:440px;">Experience bespoke tailoring, home pinning, and 24h express alterations with Anaya Al Noor.</p>
+      <a href="#contact" class="btn btn-steel">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- 04 Categories -->
+  <section id="categories" class="categories-sec">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="kicker">04 &nbsp; CATEGORIES</span>
+        <h2 class="section-title">Categories of Clothing for Tailoring<span class="dot">.</span></h2>
+        <div class="scissors-divider center"><span>✂</span></div>
+      </div>
+      <div class="cat-layout">
+        <div class="cat-tall">
+          <div>
+            <small style="letter-spacing:0.16em;text-transform:uppercase;color:var(--ice);">BESPOKE SKETCHING</small>
+            <h3 style="font-size:28px;margin-top:6px;">Every Silhouette, Perfected</h3>
+          </div>
+        </div>
+        <div class="cat-2x2">
+          <div class="cat-card">
+            <h4>Formal Wear</h4><div class="cat-bar"></div>
+            <em>Clothing for spectacular events</em>
+            <ul><li>• Suits &amp; Tuxedos</li><li>• Evening Gowns</li><li>• Cocktail Dresses</li></ul>
+          </div>
+          <div class="cat-card">
+            <h4>Casual Wear</h4><div class="cat-bar"></div>
+            <em>Clothing you’ll wear every day</em>
+            <ul><li>• Skirts &amp; Dresses</li><li>• Trousers &amp; Denim</li><li>• Shirts &amp; Blouses</li></ul>
+          </div>
+          <div class="cat-card">
+            <h4>Outerwear</h4><div class="cat-bar"></div>
+            <em>Outfits that keep you structured</em>
+            <ul><li>• Tailored Coats</li><li>• Bespoke Blazers</li><li>• Vests &amp; Kaftans</li></ul>
+          </div>
+          <div class="cat-card">
+            <h4>Special Occasion Wear</h4><div class="cat-bar"></div>
+            <em>Clothing for your milestone days</em>
+            <ul><li>• Bridal Dresses</li><li>• Bridesmaid Gowns</li><li>• Ceremonial Abayas</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Fabrics -->
+  <section class="fabrics-sec">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="kicker">05 &nbsp; FABRICS</span>
+        <h2 class="section-title">Uncompromised Quality, Unmatched Style<span class="dot">.</span></h2>
+        <div class="scissors-divider center"><span>✂</span></div>
+      </div>
+      <div class="fabric-trio">
+        <div class="fabric-side"><img src="assets/fabric-swatches.jpg" alt="Italian wool, cashmere, and silk swatches" /></div>
+        <div class="fabric-center">
+          <h3>Our Fabrics Include:</h3>
+          <ul>
+            <li>Denim &amp; Chiffon</li>
+            <li>Pure Cashmere</li>
+            <li>Mohair Trophy</li>
+            <li>Gaberdines &amp; Tweeds</li>
+            <li>Pure Woolens</li>
+            <li>Poly / Cotton Blends</li>
+          </ul>
+        </div>
+        <div class="fabric-side"><img src="assets/hero-atelier.jpg" alt="Tailor cutting fine wool in atelier" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Online Store -->
+  <section id="store" class="store-sec">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="kicker kicker-light">10 &nbsp; ONLINE STORE</span>
+        <h2 class="section-title light">Ready-to-Wear Collection<span class="dot">.</span></h2>
+        <div class="scissors-divider center"><span>✂</span></div>
+      </div>
+      <div class="store-tabs" id="storeTabs">
+        <button class="store-tab active" data-cat="women">Women’s Clothing</button>
+        <button class="store-tab" data-cat="men">Men’s Clothing</button>
+        <button class="store-tab" data-cat="kids">Children’s Clothing</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- 09 Customization Options -->
+  <section class="split-50">
+    <div class="split-left">
+      <span class="kicker">09 &nbsp; CUSTOMIZATION OPTIONS</span>
+      <h2 class="section-title">Elevate Your Wardrobe With Expert Tailoring<span class="dot">.</span></h2>
+      <div class="scissors-divider"><span>✂</span></div>
+      <div class="acc-item open">
+        <button class="acc-btn">Fabric Choices <span>+</span></button>
+        <div class="acc-body">Select from Super 150s wool, Irish linen, mulberry silk, cashmere, and breathable Dubai-ready blends.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Design Elements <span>+</span></button>
+        <div class="acc-body">Customize notch, peak, or shawl lapels, pocket styles, and horn or mother-of-pearl buttons.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Fit and Style <span>+</span></button>
+        <div class="acc-body">Tailored slim, classic, or relaxed drape—plus bespoke corsetry and bridal adjustments.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Personalized Touches <span>+</span></button>
+        <div class="acc-body">Custom cuff or lining monogramming, crest embroidery, and YKK hardware matching.</div>
+      </div>
+    </div>
+    <div class="split-right"><img src="assets/sewing-craft.jpg" alt="Precision stitching and hand-rolled seams" /></div>
+  </section>
+
+  <!-- 11 Testimonials -->
+  <section class="testi-sec">
+    <div class="container">
+      <span class="kicker">11 &nbsp; TESTIMONIALS</span>
+      <h2 class="section-title">What Clients Say About Our Atelier<span class="dot">.</span></h2>
+      <div class="scissors-divider center"><span>✂</span></div>
+      <p class="testi-quote" id="testiQuote">“Anaya Al Noor Tailoring transformed my bridal gown and husband’s tuxedo with effortless home fittings in Dubai.”</p>
+      <strong style="color:var(--slate);display:block;margin-bottom:6px;" id="testiAuthor">Amanda Welsh</strong>
+      <small class="kicker" id="testiDate">DECEMBER 15, 2025</small>
+      <div style="margin-top:20px;display:flex;justify-content:center;gap:12px;">
+        <button class="btn btn-outline-steel" style="padding:8px 18px;" id="prevTesti">←</button>
+        <button class="btn btn-outline-steel" style="padding:8px 18px;" id="nextTesti">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="foot-top">
+        <div><strong style="color:#fff;">Bespoke Outfits</strong><br /><small style="color:var(--grey);">Unique designs and patterns</small></div>
+        <div><strong style="color:#fff;">Fashion Specialists</strong><br /><small style="color:var(--grey);">We design, advise, and create</small></div>
+        <div><strong style="color:#fff;">Organic Materials</strong><br /><small style="color:var(--grey);">We work with the best fabrics</small></div>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <strong style="font-size:20px;color:#fff;display:block;margin-bottom:8px;">Anaya Al Noor Tailoring</strong>
+          <p style="font-size:14px;color:var(--grey);">Elegance and individuality—bespoke tailoring, alterations, and doorstep service across Dubai &amp; Abu Dhabi.</p>
+        </div>
+        <div>
+          <h5>Navigation</h5>
+          <ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#categories">Categories</a></li><li><a href="#store">Online Store</a></li></ul>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul><li><a href="#services">Alterations</a></li><li><a href="#services">Custom Suits</a></li><li><a href="#services">Repairs</a></li><li><a href="#services">Reweaving</a></li></ul>
+        </div>
+        <div>
+          <h5>Subscribe</h5>
+          <p style="font-size:14px;color:var(--grey);">Get a 5% discount on your first order.</p>
+          <input class="foot-input" type="email" placeholder="Your Email Address" />
+          <button class="btn btn-navy" style="width:100%;">Send</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey);">
+        <span>© 2026 ANAYA AL NOOR TAILORING</span>
+        <span>ALL RIGHTS RESERVED</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-box">
+      <div class="video-modal-stage">
+        <img src="assets/sewing-craft.jpg" alt="Anaya Al Noor Atelier Craft Film" id="videoStageImg" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,19,28,0.8),transparent 50%);display:flex;align-items:flex-end;justify-content:space-between;padding:24px;color:#fff;">
+          <div>
+            <small style="color:var(--ice);letter-spacing:0.2em;text-transform:uppercase;font-size:11px;">Anaya Al Noor Atelier Film</small>
+            <h4 id="videoStageCap" style="font-size:24px;font-weight:600;">Scene 01 — Precision Silk &amp; Wool Stitching</h4>
+          </div>
+          <button type="button" id="closeVideoBtn" class="btn btn-navy" style="padding:10px 20px;">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = {
+      women: [
+        { badge: "New", img: "assets/bespoke-couture.jpg", title: "Silk Evening Abaya", desc: "Hand-finished matte crepe silk with tailored lapels.", price: "AED 1,250" },
+        { badge: "Bestseller", img: "assets/dress-form.jpg", title: "Tailored Wool Blazer", desc: "Structured shoulder with mother-of-pearl buttons.", price: "AED 980" },
+        { badge: "Limited", img: "assets/tailor-measuring.jpg", title: "Bridal Corset Gown", desc: "Custom boning and French seam finishing.", price: "AED 2,400" }
+      ],
+      men: [
+        { badge: "Bestseller", img: "assets/hero-atelier.jpg", title: "Bespoke 2-Piece Suit", desc: "Super 150s Italian wool, full canvas construction.", price: "AED 1,450" },
+        { badge: "New", img: "assets/fabric-swatches.jpg", title: "Irish Linen Jacket", desc: "Breathable unlined summer blazer.", price: "AED 890" },
+        { badge: "Limited", img: "assets/bespoke-couture.jpg", title: "Midnight Tuxedo", desc: "Silk grosgrain peak lapel dinner suit.", price: "AED 1,950" }
+      ],
+      kids: [
+        { badge: "New", img: "assets/dress-form.jpg", title: "Junior Occasion Suit", desc: "Soft wool-blend ceremonial suit.", price: "AED 550" },
+        { badge: "Bestseller", img: "assets/sewing-craft.jpg", title: "Occasion Dress", desc: "Custom-fitted celebration dress.", price: "AED 480" },
+        { badge: "New", img: "assets/fabric-swatches.jpg", title: "Embroidered Waistcoat", desc: "Monogrammed heritage vest.", price: "AED 320" }
+      ]
+    };
+
+    function renderProducts(cat) {
+      document.getElementById("productGrid").innerHTML = PRODUCTS[cat].map(p => `
+        <article class="product-card">
+          <div>
+            <div class="product-img"><span class="p-badge">${p.badge}</span><img src="${p.img}" alt="${p.title}" /></div>
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            <span class="price">${p.price}</span>
+            <a href="#contact" class="btn btn-navy" style="width:100%;">Book Fitting</a>
+          </div>
+        </article>
+      `).join("");
+    }
+    renderProducts("women");
+
+    const vScenes = [
+      { img: "assets/sewing-craft.jpg", cap: "Scene 01 — Precision Silk & Wool Stitching" },
+      { img: "assets/hero-atelier.jpg", cap: "Scene 02 — Hand-Cutting Midnight Navy Wool" },
+      { img: "assets/tailor-measuring.jpg", cap: "Scene 03 — Master Tailor Shoulder Fitting" },
+      { img: "assets/dress-form.jpg", cap: "Scene 04 — Dress-Form Pattern Architecture" },
+      { img: "assets/bespoke-couture.jpg", cap: "Scene 05 — Finished Bespoke Couture" }
+    ];
+    let vTimer = null;
+    let vIdx = 0;
+    const vModal = document.getElementById("videoModal");
+    document.getElementById("openVideoBtn").addEventListener("click", () => {
+      vModal.classList.add("open");
+      vTimer = setInterval(() => {
+        vIdx = (vIdx + 1) % vScenes.length;
+        document.getElementById("videoStageImg").src = vScenes[vIdx].img;
+        document.getElementById("videoStageCap").textContent = vScenes[vIdx].cap;
+      }, 3200);
+    });
+    document.getElementById("closeVideoBtn").addEventListener("click", () => {
+      vModal.classList.remove("open");
+      clearInterval(vTimer);
+    });
+
+    document.querySelectorAll(".store-tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".store-tab").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        renderProducts(t.dataset.cat);
+      });
+    });
+
+    document.querySelectorAll(".acc-btn").forEach(b => {
+      b.addEventListener("click", () => b.parentElement.classList.toggle("open"));
+    });
+
+    const TESTIS = [
+      { q: "“Anaya Al Noor Tailoring transformed my bridal gown and husband’s tuxedo with effortless home fittings in Dubai.”", a: "Amanda Welsh", d: "DECEMBER 15, 2025" },
+      { q: "“24-hour express alteration saved my DIFC conference suit—impeccable shoulder and sleeve work.”", a: "Rami Al Hashimi", d: "NOVEMBER 04, 2025" },
+      { q: "“Their female master tailor recreated my favourite vintage dress in fresh Italian linen.”", a: "Nadia Kareem", d: "OCTOBER 21, 2025" }
+    ];
+    let ti = 0;
+    function showTesti() {
+      document.getElementById("testiQuote").textContent = TESTIS[ti].q;
+      document.getElementById("testiAuthor").textContent = TESTIS[ti].a;
+      document.getElementById("testiDate").textContent = TESTIS[ti].d;
+    }
+    document.getElementById("prevTesti").addEventListener("click", () => { ti = (ti + 2) % 3; showTesti(); });
+    document.getElementById("nextTesti").addEventListener("click", () => { ti = (ti + 1) % 3; showTesti(); });
+
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"], [data-scroll-top]');
+      if (!link) return;
+      e.preventDefault();
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || link.hasAttribute("data-scroll-top")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+
+    const mobBtn2 = document.getElementById("mobBtn2");
+    const mobNav2 = document.getElementById("mobNav2");
+    mobBtn2.addEventListener("click", () => mobNav2.classList.toggle("open"));
+    mobNav2.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobNav2.classList.remove("open")));
+  </script>
+</body>
+</html>

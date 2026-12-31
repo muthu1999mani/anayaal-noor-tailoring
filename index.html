@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anaya Al Noor Tailoring — Made-to-Measure, Designed by You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #f4f0eb;
+      --linen: #e8dfd0;
+      --linen-dark: #c8b89a;
+      --graphite: #3b3b3b;
+      --graphite-light: #6b6b6b;
+      --graphite-muted: #9b9b9b;
+      --yellow: #f5c542;
+      --yellow-dark: #d4a820;
+      --white: #ffffff;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      background: var(--canvas);
+      color: var(--graphite);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed 5-Line Editorial Grid Overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      max-width: 1280px;
+      margin: 0 auto;
+      opacity: 0.25;
+    }
+    .grid-overlay span {
+      border-left: 1px solid var(--linen-dark);
+      height: 100%;
+    }
+    .grid-overlay span:last-child { border-right: 1px solid var(--linen-dark); }
+
+    /* Subtle Film Noise */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.035;
+      background-image: radial-gradient(var(--graphite) 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    .font-display { font-family: var(--serif); }
+    .container { width: min(1220px, 90vw); margin: 0 auto; position: relative; }
+
+    /* Buttons */
+    .btn-yellow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: var(--graphite);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 9999px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(245, 197, 66, 0.35);
+      transition: all 0.35s var(--ease-out);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245, 197, 66, 0.5);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--graphite);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--graphite);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-out);
+    }
+    .btn-outline:hover {
+      background: var(--graphite);
+      color: var(--canvas);
+      transform: translateY(-2px);
+    }
+
+    /* Glassmorphism Utilities */
+    .glass {
+      background: hsla(33, 29%, 94%, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 184, 154, 0.45);
+    }
+    .glass-dark {
+      background: rgba(59, 59, 59, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Fixed Pill Navbar */
+    .nav-shell {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .navbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 9999px;
+      padding: 10px 12px 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.35s ease;
+    }
+    .navbar.scrolled {
+      background: hsla(33, 29%, 94%, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px rgba(59, 59, 59, 0.08);
+      border: 1px solid rgba(200, 184, 154, 0.4);
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--graphite);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--graphite-light);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--graphite); }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      padding: 128px 0 96px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .pulse-yellow {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 4px rgba(245, 197, 66, 0.28);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 6.4vw, 6.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--yellow-dark); }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--graphite-light);
+      max-width: 490px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .avatars { display: flex; }
+    .avatars span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--canvas);
+      margin-left: -10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .avatars span:first-child { margin-left: 0; background: #1B2A4A; }
+    .avatars span:nth-child(2) { background: #4A3728; }
+    .avatars span:nth-child(3) { background: #3B5A3A; }
+    .stars { color: var(--yellow); font-size: 13px; letter-spacing: 2px; }
+    .proof-text { font-size: 12px; color: var(--graphite-light); }
+
+    /* Decorative Pattern Pieces & Ruler */
+    .pattern-piece {
+      position: absolute;
+      border: 1px dashed var(--linen-dark);
+      background: hsla(38, 34%, 86%, 0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 28px 8px 28px 8px;
+      pointer-events: none;
+      animation: floatBob 7s ease-in-out infinite;
+    }
+    .pp-1 { width: 140px; height: 180px; top: 14%; right: 6%; }
+    .pp-2 { width: 110px; height: 110px; bottom: 18%; left: 3%; animation-delay: -2.5s; }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    .hero-ruler {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      background: var(--yellow);
+      color: var(--graphite);
+      font-family: monospace;
+      font-size: 9px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.25em;
+      z-index: 12;
+    }
+    .open-box {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--graphite-muted);
+      z-index: 12;
+    }
+
+    /* Tilted 3D Phone Customizer Mockup */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .phone-mockup {
+      width: 288px;
+      height: 585px;
+      background: #1a1a2e;
+      border-radius: 42px;
+      padding: 12px;
+      border: 6px solid var(--graphite);
+      box-shadow: 0 60px 120px rgba(59, 59, 59, 0.45);
+      transform: perspective(800px) rotate(5deg) rotateY(-8deg) rotateX(4deg);
+      transition: transform 0.6s var(--ease-out);
+      position: relative;
+    }
+    .phone-mockup:hover {
+      transform: perspective(800px) rotate(2deg) rotateY(-3deg) rotateX(2deg);
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      padding: 22px 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+    .phone-suit-preview {
+      height: 210px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .phone-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .collar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .collar-pill {
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+    .collar-pill.active {
+      background: var(--yellow);
+      color: var(--graphite);
+      border-color: var(--yellow);
+      font-weight: 600;
+    }
+    .phone-dots {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .phone-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .phone-dot.active { border-color: var(--yellow); transform: scale(1.15); }
+    .phone-progress {
+      height: 4px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .phone-progress span {
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: var(--yellow);
+    }
+    .float-badge-top {
+      position: absolute;
+      top: 22px;
+      right: -12px;
+      background: var(--yellow);
+      color: var(--graphite);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(59, 59, 59, 0.2);
+      z-index: 20;
+    }
+    .float-badge-bottom {
+      position: absolute;
+      bottom: 36px;
+      left: -18px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 12px;
+      box-shadow: 0 14px 30px rgba(59, 59, 59, 0.14);
+      z-index: 20;
+    }
+
+    /* Marquee Ticker (extra bottom padding so rounded sheet overlap never clips text) */
+    .marquee-wrap {
+      background: var(--yellow);
+      color: var(--graphite);
+      padding: 20px 0 58px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 8;
+    }
+    .marquee-track {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      animation: marqueeScroll 36s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Stacked Layered Sections */
+    .sheet {
+      border-radius: 40px 40px 0 0;
+      margin-top: -36px;
+      padding: 96px 0 128px;
+      position: relative;
+      box-shadow: 0 -20px 60px rgba(59, 59, 59, 0.07);
+    }
+    .sheet-canvas { background: var(--canvas); z-index: 10; }
+    .sheet-linen { background: var(--linen); z-index: 20; }
+    .sheet-canvas-2 { background: var(--canvas); z-index: 30; }
+    .sheet-graphite { background: var(--graphite); color: #fff; z-index: 40; }
+    .sheet-last { background: var(--canvas); z-index: 50; padding-bottom: 84px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--graphite-muted);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4.8vw, 4.5rem);
+      line-height: 0.96;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+    .section-h2 em { font-style: italic; color: var(--yellow-dark); }
+
+    /* Overlap Customizer Cards */
+    .overlap-stack { margin-top: 54px; }
+    .overlap-card {
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      color: #fff;
+      box-shadow: 0 40px 80px rgba(59, 59, 59, 0.14), 0 10px 20px rgba(59, 59, 59, 0.08);
+      transition: transform 0.45s var(--ease-out);
+      position: relative;
+    }
+    .overlap-card + .overlap-card { margin-top: -28px; }
+    .overlap-card:hover { transform: translateY(-6px); z-index: 5; }
+    .oc-1 { background: linear-gradient(135deg, #1B2A4A 0%, #0d1b2a 100%); transform: rotate(-0.7deg); }
+    .oc-2 { background: linear-gradient(135deg, #2D2D2D 0%, #1a1a1a 100%); transform: rotate(0.7deg); }
+    .oc-3 { background: linear-gradient(135deg, #3B3B3B 0%, #252525 100%); transform: rotate(-0.5deg); }
+    .oc-pill {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 197, 66, 0.16);
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+    .overlap-card h3 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .overlap-card p { color: rgba(255,255,255,0.75); font-size: 0.96rem; }
+    .oc-visual {
+      height: 210px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .oc-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .overlap-card:hover .oc-visual img { transform: scale(1.06); }
+    .t-photo {
+      height: 180px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .t-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-out);
+    }
+    .t-card:hover .t-photo img { transform: scale(1.06); }
+    .reel-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(20, 20, 24, 0.88);
+      backdrop-filter: blur(14px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .reel-modal.open { display: flex; }
+    .reel-box {
+      width: min(860px, 94vw);
+      background: #141418;
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .reel-stage {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+    }
+    .reel-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 7s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.1) translate(-1.5%, -1%); }
+    }
+    .oc-num {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--graphite);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Cloth Room Fanned Swatches */
+    .cloth-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .swatch-fan {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .swatch-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(59, 59, 59, 0.1);
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .swatch-card:nth-child(1) { transform: rotate(-2.5deg); }
+    .swatch-card:nth-child(2) { transform: rotate(1.2deg); }
+    .swatch-card:nth-child(3) { transform: rotate(-1deg); }
+    .swatch-card:nth-child(4) { transform: rotate(2deg); }
+    .swatch-card:nth-child(5) { transform: rotate(-1.8deg); }
+    .swatch-card:hover {
+      transform: translateY(-10px) scale(1.03) rotate(0deg);
+      box-shadow: 0 22px 44px rgba(59, 59, 59, 0.16);
+      z-index: 4;
+    }
+    .swatch-art {
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      position: relative;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .sw-navy { background: repeating-linear-gradient(45deg, #1B2A4A, #1B2A4A 3px, #23355B 3px, #23355B 6px); }
+    .sw-charcoal { background: repeating-linear-gradient(90deg, #2D2D2D 0 10px, #424242 10px 11px); }
+    .sw-oat { background: repeating-linear-gradient(0deg, #D5C8B2 0 2px, #C8B89A 2px 4px); }
+    .sw-forest { background: radial-gradient(circle at 30% 30%, #4A6F49, #2E482D); }
+    .sw-tweed { background: repeating-linear-gradient(-45deg, #6E5128, #6E5128 3px, #8B6914 3px, #8B6914 6px); }
+    .swatch-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--yellow);
+      color: var(--graphite);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .swatch-dot-mini {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+    .swatch-card h4 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .swatch-card small {
+      display: block;
+      font-size: 11px;
+      color: var(--graphite-light);
+    }
+
+    /* Process Shapes */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 44px 0;
+    }
+    .step-shape {
+      min-height: 320px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-spring);
+    }
+    .step-shape:hover { transform: translateY(-8px) rotate(0deg); }
+    .sh-1 {
+      background: var(--graphite);
+      color: #fff;
+      border-radius: 40px 8px 40px 8px;
+      transform: rotate(-2deg);
+    }
+    .sh-2 {
+      background: var(--yellow);
+      color: var(--graphite);
+      border-radius: 8px 40px 8px 40px;
+      transform: rotate(1.6deg);
+    }
+    .sh-3 {
+      background: var(--linen);
+      color: var(--graphite);
+      border-radius: 40px 40px 8px 8px;
+      transform: rotate(-1deg);
+    }
+    .step-watermark {
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 700;
+      opacity: 0.14;
+      line-height: 1;
+    }
+    .step-shape h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Dark Real Pieces / Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin: 44px 0 54px;
+    }
+    .t-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .t-pill {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--graphite);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .t-card blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.9);
+      margin: 12px 0 20px;
+    }
+    .t-author {
+      font-size: 12px;
+      color: var(--graphite-muted);
+    }
+    .t-author strong { color: #fff; display: block; font-size: 13px; }
+
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kpi-bar strong {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      color: var(--yellow);
+      display: block;
+      line-height: 1;
+    }
+    .kpi-bar span { font-size: 12px; color: var(--graphite-muted); }
+
+    /* Footer */
+    footer {
+      background: var(--canvas);
+      border-top: 1px solid rgba(59, 59, 59, 0.12);
+      padding: 48px 0 110px;
+      font-size: 13px;
+      color: var(--graphite-light);
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .foot-links a { color: var(--graphite-light); text-decoration: none; }
+    .foot-links a:hover { color: var(--graphite); }
+
+    /* Sticky Bottom Bar */
+    .sticky-cta {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(980px, 94vw);
+      z-index: 200;
+      border-radius: 9999px;
+      padding: 12px 14px 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .sticky-cta small { display: block; color: rgba(255,255,255,0.62); font-size: 11px; }
+
+    /* Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+    }
+    .reveal-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Menu Button & Drawer */
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(59, 59, 59, 0.25);
+      color: var(--graphite);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 16px;
+      right: 16px;
+      z-index: 149;
+      border-radius: 22px;
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(59, 59, 59, 0.16);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--graphite);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(59, 59, 59, 0.08);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .overlap-card, .process-grid, .testimonial-grid, .cloth-head { grid-template-columns: 1fr; display: grid; }
+      .swatch-fan { grid-template-columns: repeat(2, 1fr); }
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links, .sticky-cta small { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .phone-mockup { transform: none; width: 264px; height: 530px; }
+      .float-badge-top { right: 4px; top: 10px; }
+      .float-badge-bottom { left: 4px; bottom: 14px; }
+      .overlap-card, .swatch-card, .step-shape { transform: none !important; }
+      .overlap-card + .overlap-card { margin-top: 18px; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 8px 10px 8px 14px; }
+      .nav-brand span { font-size: 1.05rem; }
+      .navbar .btn-yellow { display: none; }
+      .hero { padding: 104px 0 68px; min-height: auto; }
+      .hero-ruler, .open-box { display: none; }
+      .hero-ctas .btn-yellow, .hero-ctas .btn-outline { width: 100%; }
+      .sheet { border-radius: 28px 28px 0 0; margin-top: -28px; padding: 64px 0 84px; }
+      .marquee-wrap { padding: 16px 0 46px; }
+      .overlap-card { padding: 24px; }
+      .swatch-fan { grid-template-columns: 1fr; }
+      .step-shape { min-height: 210px; padding: 26px; }
+      .kpi-bar { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .kpi-bar strong { font-size: 2.1rem; }
+      .sticky-cta { padding: 10px 14px 10px 18px; border-radius: 18px; bottom: 10px; }
+      .sticky-cta .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Fixed Pill Navbar -->
+  <div class="nav-shell">
+    <nav class="navbar" id="navbar">
+      <a href="javascript:void(0)" data-scroll-top class="nav-brand">
+        <svg width="32" height="32" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="56" height="56" rx="14" stroke="#d4a820" stroke-width="1.6"/>
+          <path d="M18 44 L26 17 L34 44" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.5 35.5 H31.5" stroke="#d4a820" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M31 44 V17 L43 44 V17" stroke="#3b3b3b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Anaya Al Noor</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#customizer">Customizer</a></li>
+        <li><a href="#fabrics">Fabrics</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+      <a href="#last-step" class="btn-yellow" style="padding:10px 20px;font-size:11px;">Design Your First Piece</a>
+      <button type="button" class="mobile-toggle" id="mobileToggle1" aria-label="Open menu">☰</button>
+    </nav>
+  </div>
+  <div class="glass mobile-drawer" id="mobileDrawer1">
+    <a href="#customizer">Customizer</a>
+    <a href="#fabrics">Fabrics</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#last-step" class="btn-yellow" style="border-bottom:none;margin-top:6px;">Design Your First Piece</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="pattern-piece pp-1"></div>
+    <div class="pattern-piece pp-2"></div>
+    <div class="hero-ruler">0 · 5 · 10 · 15 CM</div>
+    <div class="open-box">Open the box ↓</div>
+
+    <div class="container hero-grid">
+      <div class="reveal-up">
+        <div class="glass hero-pill">
+          <span class="pulse-yellow"></span>
+          <span>Now Open — Bespoke 2026 Collection</span>
+        </div>
+        <h1 class="hero-title">
+          Your Measurements.<br />
+          <em>Your Fabric.</em><br />
+          Your Rules.
+        </h1>
+        <p class="hero-sub">
+          Every dart, every seam, every button placement — decided by you with Anaya Al Noor Tailoring before shears ever touch cloth.
+        </p>
+        <div class="hero-ctas">
+          <a href="#last-step" class="btn-yellow">Design Your First Piece</a>
+          <button type="button" class="btn-outline" id="openReelBtn">▶ Watch Atelier Film</button>
+        </div>
+        <div class="social-proof">
+          <div class="avatars"><span>AK</span><span>MN</span><span>SR</span></div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="proof-text">2,400+ bespoke &amp; altered pieces crafted in Dubai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage reveal-up">
+        <div class="float-badge-top">Full Canvas<br />Construction</div>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span>Anaya Al Noor</span>
+              <span style="color:var(--yellow);">Guest Mode</span>
+            </div>
+            <div class="phone-suit-preview" style="overflow:hidden;padding:0;">
+              <img src="assets/bespoke-couture.jpg" alt="Anaya Al Noor Bespoke Couture" id="phonePreviewImg" style="width:100%;height:100%;object-fit:cover;opacity:0.92;transition:all 0.4s ease;" />
+            </div>
+            <div>
+              <span class="phone-label">Collar Style</span>
+              <div class="collar-pills" id="collarPills">
+                <button class="collar-pill active">Notch</button>
+                <button class="collar-pill">Peak</button>
+                <button class="collar-pill">Shawl</button>
+                <button class="collar-pill">Mandarin</button>
+              </div>
+              <span class="phone-label">Fabric</span>
+              <div class="phone-dots" id="phoneDots">
+                <span class="phone-dot active" style="background:#1B2A4A;" data-color="#1B2A4A"></span>
+                <span class="phone-dot" style="background:#2D2D2D;" data-color="#2D2D2D"></span>
+                <span class="phone-dot" style="background:#4A3728;" data-color="#4A3728"></span>
+                <span class="phone-dot" style="background:#C8B89A;" data-color="#C8B89A"></span>
+                <span class="phone-dot" style="background:#3B5A3A;" data-color="#3B5A3A"></span>
+              </div>
+              <span class="phone-label" style="margin-bottom:4px;">Style · Fit · Fabric · Details</span>
+              <div class="phone-progress"><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass float-badge-bottom">
+          <small style="display:block;font-size:10px;color:var(--graphite-light);text-transform:uppercase;letter-spacing:0.12em;">Estimated Delivery</small>
+          <strong>14–21 days · 24h Express Alterations</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Yellow Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      Made to Measure &nbsp;·&nbsp; Full Canvas Construction &nbsp;·&nbsp; Your Measurements &nbsp;·&nbsp; Vitale Barberis Canonico &nbsp;·&nbsp; Home Pinning in Dubai &nbsp;·&nbsp; Holland &amp; Sherry &nbsp;·&nbsp; Your Fabric &nbsp;·&nbsp; Loro Piana &nbsp;·&nbsp; Your Rules &nbsp;·&nbsp; Zero Off-the-Rack &nbsp;·&nbsp;
+      Made to Measure &nbsp;·&nbsp; Full Canvas Construction &nbsp;·&nbsp; Your Measurements &nbsp;·&nbsp; Vitale Barberis Canonico &nbsp;·&nbsp; Home Pinning in Dubai &nbsp;·&nbsp; Holland &amp; Sherry &nbsp;·&nbsp; Your Fabric &nbsp;·&nbsp; Loro Piana &nbsp;·&nbsp; Your Rules &nbsp;·&nbsp; Zero Off-the-Rack &nbsp;·&nbsp;
+    </div>
+  </div>
+
+  <!-- Section 1: The Customizer -->
+  <section id="customizer" class="sheet sheet-canvas">
+    <div class="container">
+      <div class="reveal-up">
+        <span class="eyebrow">The Customizer</span>
+        <h2 class="section-h2">Peel back the <em>first layer.</em></h2>
+        <p style="max-width:520px;color:var(--graphite-light);">
+          Three screens stand between you and a suit, gown, or abaya cut to your body. Every choice is saved. Nothing is permanent until you say so.
+        </p>
+      </div>
+
+      <div class="overlap-stack">
+        <article class="overlap-card oc-1 reveal-up">
+          <div>
+            <span class="oc-pill">Slim · Regular · Relaxed</span>
+            <h3>01 — Choose Your Silhouette</h3>
+            <p>Jacket, trouser, waistcoat, or bespoke abaya — build a full look or start with one precision-tailored piece.</p>
+          </div>
+          <div class="oc-visual">
+            <img src="assets/dress-form.jpg" alt="Bespoke jacket silhouette on linen dress form" />
+            <span class="oc-num">1</span>
+          </div>
+        </article>
+
+        <article class="overlap-card oc-2 reveal-up">
+          <div>
+            <span class="oc-pill">Wool · Linen · Cotton · Tweed</span>
+            <h3>02 — Pick Your Fabric</h3>
+            <p>180+ cloths from Vitale Barberis Canonico, Loro Piana, and Holland &amp; Sherry — curated for the UAE climate.</p>
+          </div>
+          <div class="oc-visual">
+            <img src="assets/fabric-swatches.jpg" alt="Italian wool, cashmere, and silk fabric swatches" />
+            <span class="oc-num">2</span>
+          </div>
+        </article>
+
+        <article class="overlap-card oc-3 reveal-up">
+          <div>
+            <span class="oc-pill">Peak · Notch · Shawl</span>
+            <h3>03 — Design Every Detail</h3>
+            <p>Lapel width, button stance, ticket pocket, custom monogramming, and invisible garment restoration — all yours.</p>
+          </div>
+          <div class="oc-visual">
+            <img src="assets/sewing-craft.jpg" alt="Master tailor stitching fine silk and wool" />
+            <span class="oc-num">3</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: The Cloth Room -->
+  <section id="fabrics" class="sheet sheet-linen">
+    <div class="container">
+      <div class="cloth-head reveal-up">
+        <div>
+          <span class="eyebrow">The Cloth Room</span>
+          <h2 class="section-h2">180+ fabrics. <em>Fan them out.</em></h2>
+        </div>
+        <div>
+          <p style="max-width:340px;color:var(--graphite-light);margin-bottom:14px;">
+            Touch the weight and weave before we cut. Request our swatch kit to your home or office.
+          </p>
+          <a href="#last-step" class="btn-outline">Order a Swatch Kit</a>
+        </div>
+      </div>
+
+      <div class="swatch-fan reveal-up">
+        <div class="swatch-card">
+          <div class="swatch-art sw-navy">
+            <span class="swatch-tag">Best Seller</span>
+            <span class="swatch-dot-mini" style="background:#1B2A4A;"></span>
+          </div>
+          <h4>Midnight Navy</h4>
+          <small>Vitale Barberis · 280g Super 120s</small>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-art sw-charcoal">
+            <span class="swatch-tag">New</span>
+            <span class="swatch-dot-mini" style="background:#2D2D2D;"></span>
+          </div>
+          <h4>Chalk Stripe Charcoal</h4>
+          <small>Holland &amp; Sherry · 320g Fresco</small>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-art sw-oat">
+            <span class="swatch-tag">Summer</span>
+            <span class="swatch-dot-mini" style="background:#C8B89A;"></span>
+          </div>
+          <h4>Warm Linen Oat</h4>
+          <small>Solbiati, Italy · 185g Linen</small>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-art sw-forest">
+            <span class="swatch-tag">New</span>
+            <span class="swatch-dot-mini" style="background:#3B5A3A;"></span>
+          </div>
+          <h4>Forest Hopsack</h4>
+          <small>Loro Piana · 240g Wool</small>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-art sw-tweed">
+            <span class="swatch-tag">Heritage</span>
+            <span class="swatch-dot-mini" style="background:#8B6914;"></span>
+          </div>
+          <h4>Caramel Tweed</h4>
+          <small>Abraham Moon · 350g Tweed</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: The Process -->
+  <section id="how-it-works" class="sheet sheet-canvas-2">
+    <div class="container">
+      <div class="reveal-up">
+        <span class="eyebrow">The Process</span>
+        <h2 class="section-h2">Three shapes snap into a <em>perfect fit.</em></h2>
+      </div>
+
+      <div class="process-grid">
+        <article class="step-shape sh-1 reveal-up">
+          <span class="step-watermark">01</span>
+          <div>
+            <h3>Scan or Measure</h3>
+            <p style="opacity:0.8;">Home pinning by our female &amp; male master tailors across Dubai, or studio consultation.</p>
+            <strong style="display:block;margin-top:12px;color:var(--yellow);">99.2% fit accuracy</strong>
+          </div>
+        </article>
+        <article class="step-shape sh-2 reveal-up">
+          <span class="step-watermark">02</span>
+          <div>
+            <h3>Design On-Screen</h3>
+            <p>Pick your cloth, lapel, buttons, or alteration specs—from recreation to bridal corsetry.</p>
+            <strong style="display:block;margin-top:12px;">200+ choices</strong>
+          </div>
+        </article>
+        <article class="step-shape sh-3 reveal-up">
+          <span class="step-watermark">03</span>
+          <div>
+            <h3>We Cut &amp; Deliver</h3>
+            <p>Standard 3–4 day alterations, 24-hour express option, and complimentary pickup ≥ AED 500.</p>
+            <strong style="display:block;margin-top:12px;">14 days avg. bespoke</strong>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center;" class="reveal-up">
+        <p style="color:var(--graphite-light);margin-bottom:16px;">No account required. Your design saves automatically.</p>
+        <a href="#last-step" class="btn-yellow">Design Your First Piece</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Real Pieces (Dark Graphite) -->
+  <section class="sheet sheet-graphite">
+    <div class="container">
+      <div class="reveal-up">
+        <span class="eyebrow" style="color:var(--yellow);">Real Pieces</span>
+        <h2 class="section-h2" style="color:#fff;">What happens when fit is <em>non-negotiable.</em></h2>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="t-card reveal-up">
+          <div>
+            <div class="t-photo"><img src="assets/hero-atelier.jpg" alt="Master tailor cutting bespoke wool" /></div>
+            <span class="t-pill">Full-Canvas Construction</span>
+            <div class="stars">★★★★★</div>
+            <blockquote>“Anaya Al Noor cut my wedding tuxedo from scratch after two fittings at home. Zero adjustments needed on the night.”</blockquote>
+          </div>
+          <div class="t-author"><strong>Tariq Al Mansoor</strong>DIFC · Dubai</div>
+        </article>
+        <article class="t-card reveal-up">
+          <div>
+            <div class="t-photo"><img src="assets/tailor-measuring.jpg" alt="Private fitting room measurement" /></div>
+            <span class="t-pill">3 Suits, Zero Alterations</span>
+            <div class="stars">★★★★★</div>
+            <blockquote>“Their female master tailor visited my villa, pinned two evening gowns and a bespoke blazer, and delivered in 48 hours.”</blockquote>
+          </div>
+          <div class="t-author"><strong>Priya Nair</strong>Palm Jumeirah · Dubai</div>
+        </article>
+        <article class="t-card reveal-up">
+          <div>
+            <div class="t-photo"><img src="assets/bespoke-couture.jpg" alt="Bespoke abaya and wool blazer" /></div>
+            <span class="t-pill">30+ Uniform &amp; Group Order</span>
+            <div class="stars">★★★★★</div>
+            <blockquote>“We commissioned 40 hospitality jackets and groomsmen suits—every seam and monogram arrived consistent.”</blockquote>
+          </div>
+          <div class="t-author"><strong>Jordan Castellano</strong>Downtown · Dubai</div>
+        </article>
+      </div>
+
+      <div class="kpi-bar reveal-up">
+        <div><strong>2,400+</strong><span>Pieces Crafted</span></div>
+        <div><strong>99.2%</strong><span>Fit Accuracy</span></div>
+        <div><strong>4.9/5</strong><span>Avg. Client Rating</span></div>
+        <div><strong>0</strong><span>Off-the-Rack Compromises</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Last Step -->
+  <section id="last-step" class="sheet sheet-last">
+    <div class="container" style="text-align:center;max-width:780px;">
+      <div class="reveal-up">
+        <span class="eyebrow">The Last Step</span>
+        <h2 class="section-h2">Open the <em>last layer.</em></h2>
+        <p style="color:var(--graphite-light);font-size:1.05rem;margin-bottom:28px;">
+          Anaya Al Noor Tailoring is ready for your studio fitting or doorstep pinning. No form friction—just garments crafted to fit.
+        </p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+          <a href="https://wa.me/971500000000" class="btn-yellow">Book via WhatsApp</a>
+          <a href="#fabrics" class="btn-outline">Order a Swatch Kit</a>
+        </div>
+        <small style="color:var(--graphite-muted);">Complimentary pickup on orders AED 500+ · 24h express available</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <div>
+        <strong class="font-display" style="font-size:1.25rem;color:var(--graphite);">Anaya Al Noor Tailoring</strong>
+        <span style="display:block;">Made-to-measure, designed by you · Dubai &amp; Abu Dhabi</span>
+      </div>
+      <div class="foot-links">
+        <a href="#customizer">Customizer</a>
+        <a href="#fabrics">Fabrics</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#last-step">Book Fitting</a>
+      </div>
+      <div>© 2026 Anaya Al Noor Tailoring · Concept 01</div>
+    </div>
+  </footer>
+
+  <!-- Sticky Glass-Dark Bar -->
+  <div class="glass-dark sticky-cta">
+    <div>
+      <strong style="font-size:14px;">Ready to stop compromising on fit?</strong>
+      <small>Home pinning across Dubai · 24h express available</small>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <a href="#fabrics" class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.3);padding:10px 18px;">Swatch Kit</a>
+      <a href="#last-step" class="btn-yellow" style="padding:10px 20px;">Design Your First Piece</a>
+    </div>
+  </div>
+
+  <!-- Atelier Film Modal -->
+  <div class="reel-modal" id="reelModal" aria-hidden="true">
+    <div class="reel-box">
+      <div class="reel-stage">
+        <img src="assets/hero-atelier.jpg" alt="Anaya Al Noor Atelier Film" id="reelImg" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent 50%);display:flex;align-items:flex-end;justify-content:space-between;padding:24px;color:#fff;">
+          <div>
+            <small style="color:var(--yellow);letter-spacing:0.2em;text-transform:uppercase;font-size:10px;">Anaya Al Noor Atelier Film</small>
+            <h4 id="reelCaption" class="font-display" style="font-size:1.5rem;font-weight:500;">Scene 01 — Chalk &amp; Brass Shears</h4>
+          </div>
+          <button type="button" id="closeReelBtn" class="btn-yellow" style="padding:8px 18px;">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"], [data-scroll-top]');
+      if (!link) return;
+      e.preventDefault();
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || link.hasAttribute("data-scroll-top")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    const mToggle1 = document.getElementById("mobileToggle1");
+    const mDrawer1 = document.getElementById("mobileDrawer1");
+    mToggle1.addEventListener("click", () => mDrawer1.classList.toggle("open"));
+    mDrawer1.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mDrawer1.classList.remove("open")));
+
+    document.querySelectorAll(".collar-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll(".collar-pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+      });
+    });
+
+    const phonePhotos = [
+      "assets/bespoke-couture.jpg",
+      "assets/hero-atelier.jpg",
+      "assets/tailor-measuring.jpg",
+      "assets/dress-form.jpg",
+      "assets/fabric-swatches.jpg"
+    ];
+    document.querySelectorAll(".phone-dot").forEach((d, idx) => {
+      d.addEventListener("click", () => {
+        document.querySelectorAll(".phone-dot").forEach(x => x.classList.remove("active"));
+        d.classList.add("active");
+        document.getElementById("phonePreviewImg").src = phonePhotos[idx % phonePhotos.length];
+      });
+    });
+
+    // Atelier Film Reel
+    const reelScenes = [
+      { img: "assets/hero-atelier.jpg", cap: "Scene 01 — Chalk & Brass Shears" },
+      { img: "assets/tailor-measuring.jpg", cap: "Scene 02 — Private Dubai Fitting" },
+      { img: "assets/sewing-craft.jpg", cap: "Scene 03 — Precision Silk & Wool Stitching" },
+      { img: "assets/dress-form.jpg", cap: "Scene 04 — Basted Dress-Form Architecture" },
+      { img: "assets/bespoke-couture.jpg", cap: "Scene 05 — Final Couture Finish" }
+    ];
+    let reelTimer = null;
+    let reelIdx = 0;
+    const modal = document.getElementById("reelModal");
+    document.getElementById("openReelBtn").addEventListener("click", () => {
+      modal.classList.add("open");
+      reelTimer = setInterval(() => {
+        reelIdx = (reelIdx + 1) % reelScenes.length;
+        document.getElementById("reelImg").src = reelScenes[reelIdx].img;
+        document.getElementById("reelCaption").textContent = reelScenes[reelIdx].cap;
+      }, 3200);
+    });
+    document.getElementById("closeReelBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+      clearInterval(reelTimer);
+    });
+
+    const rev = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          rev.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal-up").forEach(el => rev.observe(el));
+  </script>
+</body>
+</html>
